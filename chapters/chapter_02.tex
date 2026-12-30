@@ -1,0 +1,81 @@
+\chapter{A History of Mathematical Experimentation}
+\label{ch:02}
+
+\section*{Learning objectives}
+After this chapter, you should be able to:
+\begin{itemize}
+  \item describe several ways computation has contributed to mathematical work across different periods;
+  \item distinguish a numerical table, an exploratory calculation, a computer-assisted proof, and a machine-checked proof;
+  \item explain why historical mathematical artifacts should not be interpreted as if their makers used modern concepts; and
+  \item reproduce an exact numerical interval while identifying which part of the historical argument the program does not establish.
+\end{itemize}
+
+\section{What counts as mathematical experimentation?}
+Mathematical work has long involved calculation: people have recorded numerical tables, approximated quantities, checked examples, and searched for patterns. The tools and aims vary by period. A clay-tablet list of numbers is not the same activity as a modern computer search, and neither is automatically a proof. The useful historical question is not whether past mathematicians did ``experimental mathematics'' in exactly the present sense. It is how calculation was used, what conclusions it supported, and how those conclusions were justified.
+
+This chapter follows four episodes: a debated interpretation of an Old Babylonian numerical tablet; Archimedes' rigorous bounds for the ratio of a circle's circumference to its diameter; the computer-assisted proof of the Four-Color Theorem; and the later formal verification of the Kepler conjecture. Together they show a change in scale and in proof-checking tools, while also showing that computation can play different logical roles.
+
+\section{Old Babylonian tables and historical interpretation}
+Plimpton 322 is a surviving Old Babylonian clay tablet, usually dated to about 1800 BCE. Its surviving columns contain sexagesimal numbers. One influential interpretation relates entries to right-triangle relationships and Pythagorean triples, but scholars disagree about how the table should be read and what it was for. Proposed explanations include pedagogical, computational, and other mathematical uses. The evidence does not justify presenting one modern interpretation as settled fact.
+
+The tablet is a reminder that calculation and tabulation are old mathematical practices. It does not, by itself, show that its scribe was testing a conjecture in the modern sense. Interpretation requires attention to the numeral system, the tablet's damaged state, and the historical setting. A modern reconstruction can check that rows satisfy an equation such as $a^2+b^2=c^2$, but that check establishes a property of the reconstructed entries, not the historical purpose of the tablet.
+
+\section{Archimedes: computation inside a proof}
+In \emph{Measurement of a Circle}, Archimedes established the rational bounds
+\[
+  3+\frac{10}{71}<\pi<3+\frac{1}{7},
+  \qquad\text{equivalently}\qquad
+  \frac{223}{71}<\pi<\frac{22}{7}.
+\]
+His argument used perimeters of regular polygons inscribed in and circumscribed about a circle, doubling the number of sides until reaching 96. The polygon constructions and inequalities give a deductive argument for the bounds. This is different from calculating a decimal approximation and observing that it looks plausible: the geometric comparison explains why the true value lies between the rational endpoints.
+
+The companion program below reproduces the two exact rational endpoints and their exact width. It does not prove that $\pi$ lies between them. The proof of that inclusion is the geometric argument; the code checks arithmetic about the stated fractions. Decimal displays are rounded for readability.
+
+\subsection{Exact arithmetic reproduction}
+Run \texttt{python3 codes/chapter\_02.py} from the project root. The program uses rational arithmetic for the endpoints and width, then converts the fractions to decimal for display.
+\lstinputlisting{codes/chapter_02.py}
+
+The width is
+\[
+  \frac{22}{7}-\frac{223}{71}=\frac{1}{497},
+\]
+so the interval is narrow but not a single value. The calculation illustrates an important historical distinction: an approximation can be accompanied by a proof of an enclosing interval. The program verifies the subtraction exactly; it does not reproduce Archimedes' geometric proof.
+
+\section{The Four-Color Theorem: finite computation as part of a proof}
+The Four-Color Theorem states that every planar map can be colored with at most four colors so that regions sharing a boundary segment receive different colors. Kenneth Appel and Wolfgang Haken announced a proof in 1976; the detailed proof appeared in 1977. Their approach reduced the general problem to a finite collection of configurations and used computer calculations to check the required cases. The computer work was not just a search for examples: together with the mathematical reduction and a correct exhaustive verification, it formed part of the proof.
+
+This changed the practical meaning of proof checking. A reader could understand the reduction and inspect the program and data, but could not conveniently verify every case by hand. The example raised questions about trust, software, and independent checking. It also shows why it is inaccurate to say that computers only provide evidence: in a computer-assisted proof, a finite computation can discharge a precisely specified proof obligation.
+
+\section{The Kepler conjecture and formal verification}
+Johannes Kepler conjectured in 1611 that the familiar close-packed arrangement of equal spheres has the greatest possible density in three-dimensional space. Thomas Hales and Samuel Ferguson established the result in 1998; the full proof was published in 2006. Its extensive calculations were difficult for referees to check fully by traditional means. Hales then organized the Flyspeck project to formalize the argument. Completed in 2014, Flyspeck encoded the proof using the HOL Light and Isabelle proof assistants, whose kernels checked the formal derivations.
+
+Formal verification does not mean that a computer guessed the theorem or that no human judgment was involved. Mathematicians still had to formulate definitions, translate the proof, and ensure that the formal statement matched the intended theorem. The machine-checked derivation provides a different kind of assurance: once the formalization and trusted kernel are accepted, each inference is checked according to the proof assistant's rules. This differs both from exploratory computation and from a large unverified program that prints a conclusion.
+
+\section{A comparison of roles}
+\begin{center}
+\begin{tabular}{p{0.23\linewidth}p{0.31\linewidth}p{0.34\linewidth}}
+\hline
+Episode & Computational role & What the computation alone establishes \\
+\hline
+Plimpton 322 & Numerical table interpreted by historians & Properties of transcribed entries; not the tablet's intended purpose \\
+Archimedes' bounds & Exact arithmetic supporting a geometric argument & Rational endpoint calculations; not the geometric inclusion of $\pi$ \\
+Four-Color Theorem & Exhaustive case checking inside a proof & The finite checks, conditional on the reduction and implementation \\
+Flyspeck & Formal proof checking & The encoded derivation, relative to the formal statement and trusted kernel \\
+\hline
+\end{tabular}
+\end{center}
+
+The same word, ``computation,'' covers different activities. Before evaluating a computational result, ask what proposition the computation is meant to establish, whether its search is exhaustive, what mathematical reduction connects the computation to the proposition, and what parts have been independently checked.
+
+\section{Exercises and research directions}
+\begin{enumerate}[label=\arabic*.]
+  \item Verify by hand that $22/7-223/71=1/497$. Explain why this identity does not prove that $\pi$ lies in the interval.
+  \item Use the companion program to print the decimal endpoints at several precisions. Which parts are exact, and which are rounded displays?
+  \item Choose a historical numerical table or mathematical artifact. Find two scholarly interpretations of its purpose and summarize what evidence supports each. Separate established facts from interpretation.
+  \item Draw a flowchart for the Four-Color proof at a high level: identify the infinite theorem, the finite reduction, the computer-checked cases, and the assumptions needed to connect them.
+  \item Compare an ordinary computer-assisted proof with a formal proof assistant. What is checked mechanically in each, and what still requires human scrutiny?
+  \item Find a modern mathematical result where computation helped discover a conjecture, then identify what later proof (if any) established it.
+\end{enumerate}
+
+\section{Further reading}
+For Plimpton 322 and competing interpretations, see the Smithsonian object history at \url{https://www.si.edu/object/nmah_690811}, the Institute for the Study of the Ancient World at New York University at \url{https://isaw.nyu.edu/exhibitions/before-pythagoras/items/plimpton-322/}, and the Mathematical Association of America's classroom discussion at \url{https://old.maa.org/press/periodicals/convergence/converting-the-old-babylonian-tablet-plimpton-322-into-the-decimal-system-as-a-classroom-exercise-1}. For Archimedes' bounds, consult \emph{Measurement of a Circle}, Proposition 3; a translation with explanatory diagrams is available at \url{https://sites.math.rutgers.edu/~weibel/COURSES/436/Archimedes.pdf}. For the Four-Color Theorem, see Kenneth Appel and Wolfgang Haken, ``Every Planar Map Is Four-Colorable, I: Discharging'' and ``II: Reducibility,'' \emph{Illinois Journal of Mathematics} 21 (1977), available through Project Euclid at \url{https://projecteuclid.org/euclid.ijm/1256049011} and \url{https://projecteuclid.org/euclid.ijm/1256049012}. For Flyspeck, see Thomas Hales et al., ``A formal proof of the Kepler conjecture,'' \emph{Forum of Mathematics, Pi} 5 (2017), \url{https://arxiv.org/abs/1501.02155}, and the project archive at \url{https://github.com/flyspeck/flyspeck}.

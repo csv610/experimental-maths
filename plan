@@ -1,0 +1,491 @@
+# **Designing a Gold-Standard Textbook on Experimental Mathematics**
+
+I reviewed the previously identified references against three objectives:
+
+- Mathematical rigor suitable for Stanford undergraduate students.
+- Computational discovery using modern, open-source software.
+- Development of independent mathematical research capabilities.
+
+The review is based on available publisher descriptions, tables of contents, research papers and accessible excerpts, rather than a complete page-by-page reading of every book.
+
+## **1. Critical review of individual references**
+
+[Mathematics by Experiment : Plausible Reasoning in the 21st Century by David Bailey and Jonathan Borwein (2003, Hardcover) for sale online | eBay](https://images.openai.com/static-rsc-4/C2k2XkQ0L69gdXuHCgIoZPOCogyZ9ktgOcFwHXGr3pH9BqrrhBDHPC3zL17rGfz2qRmhZ-puj3FxX5cXW4kOJRp3APRnGdFm-SVAFX7FITw1QKO-EQ8io7Z_K1DbQzrmdPuAmFvKj6a7KYbXbkKGRj1VieKcd8XtzSYIUWHZ600?purpose=inline)
+
+### **Mathematics by Experiment**
+
+Jonathan M. Borwein and David H. Bailey
+
+Essential reference
+
+Second edition, 2008 · 393 pages
+
+**Principal contributions:**
+
+- Philosophy of experimental mathematics
+- Mathematical constants
+- Normality of numbers
+- Constructive proofs
+- Numerical discovery techniques
+- Historical examples of successful experiments
+
+**What our book should improve:** A more structured undergraduate learning progression, modern Python implementations, complete reproducible experiments, exercises and explicit treatment of computational uncertainty.
+
+**Recommendation:** Use this as the intellectual foundation of the textbook.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.routledge.com\&sz=32)
+
+2
+
+
+
+[Pre-Owned Experimentation in Mathematics : Computational Paths to Discovery (Hardcover) 9781568811369 - Walmart.com](https://images.openai.com/static-rsc-4/eCA0EePtRRrfI3Kfji1C9jW8bcBjOjC9gW3Flu8dgVdC3hEhd8HCi9mqSB73mWGWEyvcvybO5loy5Q-qYEOdkINE0J7MrD7DTY6GV_L5ZpgjVanSdSe9wgDGwLwa8a_7nXwID8a-f-kEW4tuhnKdn_O_z6VRmsCY9tlfr7WrJ4I?purpose=inline)
+
+### **Experimentation in Mathematics**
+
+Jonathan M. Borwein, David H. Bailey and Roland Girgensohn
+
+Essential reference
+
+2004 · 368 pages
+
+**Principal contributions:**
+
+- Integer sequences
+- Infinite series and products
+- Fourier analysis
+- Zeta and multiple zeta functions
+- Partition theory
+- Prime numbers and polynomials
+- Symbolic-numerical methods
+
+**What our book should improve:** Introduce the required mathematical background gradually and organize investigations by difficulty, so students can move from simple discoveries to research-level problems.
+
+**Recommendation:** Use this as the principal source of inspiration for the mathematical depth of our experiments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.routledge.com\&sz=32)
+
+1st
+
+
+
+[Princeton Paperback Mathematics and Plausible Reasoning, Volume 1: Induction and Analogy in Mathematics, (Paperback) - Walmart Business Supplies](https://images.openai.com/static-rsc-4/2DcveskL7-POeENLqpWpZaT2f_fVSS54i03AUiU-RdeqnAsjXHqW5_a3wqy-Y9VgI2eoclDzwOw5MSVGFKwCTzSK1bzjM0ZKmWwOoCvEBwVDkqadkU5NMyLJnfLLzWogmZLTR5IWbyTvfT49RuOSg4BLTvZvNeAB_DBNTRyehZQ?purpose=inline)
+
+### **Mathematics and Plausible Reasoning**
+
+George Pólya
+
+Essential reference
+
+Two volumes, originally published in 1954
+
+**Principal contributions:**
+
+- Inductive reasoning
+- Analogical reasoning
+- Mathematical intuition
+- Formulation of conjectures
+- Generalization and specialization
+- Evaluation of mathematical evidence
+
+The first volume concerns mathematical discovery, while the second addresses patterns of plausible inference.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://press.princeton.edu\&sz=32)
+
+Princeton University Press+1
+
+
+
+**What our book should improve:** Translate these reasoning techniques into computational experiments and systematic conjecture-generation algorithms.
+
+**Recommendation:** Every chapter should incorporate Pólya's philosophy of discovery.
+
+[25 Interesting Books for Math People and Designers | by Ali | Medium](https://images.openai.com/static-rsc-4/D4Qn7IBMpySa3HWQh6k1oprAXLgQ2LMrjc2matyW4y2bVy9am9EqqVTjBFwVs1LZSa2z7cNW8jDfBBhLhR9zZsqxiI49qKoDHn5NaUwiZiRw8ZaNnuDkRXggppFFn5YiZ84WOHRd1JFOFpzRwkNuTST_vGN9FTsSts3dpF2ApwA?purpose=inline)
+
+### **The Fractal Geometry of Nature**
+
+Benoît B. Mandelbrot
+
+Specialized reference
+
+1982
+
+**Principal contributions:**
+
+- Fractal dimensions
+- Scaling properties
+- Irregular geometrical structures
+- Natural fractal phenomena
+- Visual mathematical exploration
+
+**What our book should improve:** Explicit generation algorithms, reproducible Python visualizations, numerical dimension estimation and rigorous distinctions between exact mathematical fractals and approximate natural scaling.
+
+**Recommendation:** Use it to demonstrate how visualization can lead to entirely new branches of mathematics.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://cut-the-knot.org\&sz=32)
+
+cut-the-knot.org
+
+
+
+[外文电子教材平台图书详情页](https://images.openai.com/static-rsc-4/fwFRz3UBuTy955HLE0u59k8-R3PHQxbkt-MLKL3GkxjhrJ2ed9CTi5UxBF7TMJPlJlmFNXLimF_Rr6cWFLCBZCKhFIBaC-28m-qgnXwboqkCN5BWPU-TheEo4iSgmnAJniMQcRYeFC8xfrKujgBDhfVY81BSU6-Skxt3KKQez-c?purpose=inline)
+
+### **Nonlinear Dynamics and Chaos**
+
+Steven H. Strogatz
+
+Specialized reference
+
+Third edition, 2024
+
+**Principal contributions:**
+
+- Nonlinear differential equations
+- Fixed points and stability
+- Bifurcation theory
+- Phase portraits
+- Chaos and strange attractors
+- Iterated maps
+- Period doubling
+
+**What our book should improve:** Present these topics as mathematical investigations rather than solely as established theory.
+
+**Recommendation:** Adopt its intuitive progression from simple mathematical models to complex phenomena.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.routledge.com\&sz=32)
+
+routledge.com
+
+
+
+[10 Matemáticos 100 problemas](https://images.openai.com/static-rsc-4/iFOswHVj5Ih0LBNyjzOCcxiIYEQmxBvwyi99gx9dUTEoHfpH0FjB4ox3KPJrGsfAdSvrjAK4bP6iScPUkjy0Zj6DNZOZfekYlDJ1keszsXE1ewWGIUycGeuvnCfsjkgE98oXwE1-4GdRTyJb6xkYZRtPLp0wbFXSr7OVjc7OAtI?purpose=inline)
+
+### **The SIAM 100-Digit Challenge**
+
+Folkmar Bornemann, Dirk Laurie, Stan Wagon and Jörg Waldvogel
+
+Essential reference
+
+2004 · 306 pages
+
+**Principal contributions:**
+
+- High-accuracy numerical computations
+- Numerical integration
+- Difficult optimization problems
+- Convergence
+- Computational reliability
+- Independent numerical approaches
+- Reproducible source code
+
+**What our book should improve:** Provide a graduated set of challenges requiring 10, 50, 100 and eventually 1,000 significant digits, with error analysis appropriate to each problem.
+
+**Recommendation:** Use this as the model for computational reliability and challenging numerical assignments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www-m3.ma.tum.de\&sz=32)
+
+www-m3.ma.tum.de
+
+
+
+[Indra's Pearls: The Vision of Felix Klein, (Paperback) - Walmart.com](https://images.openai.com/static-rsc-4/52-SoxTjr3fYVlnp3uoeCUe7OZrvqdapYUVETCb6mXUuG2iYW240fq_MJHvL0yKPxgX-RN4gxgybvu7xnM-Sj6CiYDWZPnNf9ZYstqcztcgIln1cfuoYaeiWnEJrLYgrF66qDCpyc_4BkzuBu4-vcKnnYjIfIVusc8uAX6ax-7U?purpose=inline)
+
+### **Indra's Pearls: The Vision of Felix Klein**
+
+David Mumford, Caroline Series and David Wright
+
+Specialized reference
+
+2002
+
+**Principal contributions:**
+
+- Complex geometry
+- Möbius transformations
+- Mathematical symmetry
+- Kleinian groups
+- Fractal limit sets
+- Computational visualization
+
+**What our book should improve:** Begin with elementary complex arithmetic and gradually introduce the advanced geometry necessary to understand these constructions.
+
+**Recommendation:** Use this as a model for mathematically meaningful visualization.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cambridge.org\&sz=32)
+
+cambridge.org
+
+
+
+[‎Proofs and Refutations by Imre Lakatos, John Worrall & Elie Zahar on Apple Books](https://images.openai.com/static-rsc-4/6hhlimok1JHv3Vlo7-R4FacCcjEM5UvSv--CTizL1jq1eK4EZ0uPY_vNw8-gnFmr2ajnKXwsmhxhduAiqVfLQ0Nqtw8BR_76qbd_mZBaqqIkQAxWpypWv4eEV4xGw31wIHoNExoHA7XeJ3CHA2g2qx8-YBZMeeRG6RPi3i-jwK0?purpose=inline)
+
+### **Proofs and Refutations**
+
+Imre Lakatos
+
+Essential reference
+
+1976
+
+**Principal contributions:**
+
+- Evolution of mathematical concepts
+- Proof refinement
+- Discovery of counterexamples
+- Revision of mathematical definitions
+- Relationship between conjectures and theorems
+
+Its treatment of Euler's polyhedron formula is particularly valuable for understanding how mathematical assertions evolve through criticism and counterexamples.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cambridge.org\&sz=32)
+
+cambridge.org
+
+
+
+**What our book should improve:** Introduce automated counterexample searches and computational verification into this philosophical framework.
+
+**Recommendation:** Make proof refinement and refutation recurring themes throughout the textbook.
+
+## **2. Review of research papers and other references**
+
+| Reference                                                               | Contribution to our textbook                                    | Priority    |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------- | ----------- |
+| *Ten Problems in Experimental Mathematics* — Bailey et al.              | Combining numerical results, exact identities and proof         | Essential   |
+| *PSLQ: An Algorithm to Discover Integer Relations* — Bailey and Borwein | Recognition of mathematical constants and integer relationships | Essential   |
+| *Experimental Mathematics* — Wikipedia                                  | Broad historical and thematic coverage                          | Orientation |
+| *Experimental Mathematics* — research journal                           | Contemporary case studies and research methodology              | Essential   |
+
+The paper *Ten Problems in Experimental Mathematics* is particularly relevant because it demonstrates the transition from high-precision calculations to symbolic results and, where possible, rigorous mathematical proofs.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://escholarship.org\&sz=32)
+
+escholarship.org
+
+
+
+The PSLQ paper supplies the mathematical and algorithmic foundation for integer relation detection.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://escholarship.org\&sz=32)
+
+escholarship.org
+
+
+
+The journal should be used to identify contemporary examples of mathematical discoveries arising from computational experiments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.tandfonline.com\&sz=32)
+
+Taylor & Francis Online
+
+
+
+# **3. Additional references we should include**
+
+The existing references are insufficient for comprehensive coverage of modern experimental mathematics.
+
+| Book                                                        | Author(s)                                         | Subject                                    |
+| ----------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
+| Concrete Mathematics                                        | Graham, Knuth, Patashnik                          | Discrete mathematics, sums and recurrences |
+| The Art of Computer Programming                             | Donald Knuth                                      | Mathematical algorithms                    |
+| Fractal Geometry: Mathematical Foundations and Applications | Kenneth Falconer                                  | Rigorous fractal geometry                  |
+| A Computational Introduction to Number Theory and Algebra   | Victor Shoup                                      | Computational number theory                |
+| Modern Computer Arithmetic                                  | Richard Brent, Paul Zimmermann                    | High-precision arithmetic                  |
+| The Computer as Crucible                                    | Jonathan Borwein, Keith Devlin                    | Experimental mathematical discovery        |
+| Numerical Analysis                                          | Richard Burden, Douglas Faires and Annette Burden | Numerical methods and error analysis       |
+| Experimental and Computational Mathematics                  | Selected research articles                        | Modern research investigations             |
+| Mathematics in Lean                                         | Jeremy Avigad and collaborators                   | Formal mathematical verification           |
+
+# **4. Proposed gold-standard textbook**
+
+## **Experimental Mathematics**
+
+*Computational Discovery, Conjectures, Counterexamples and Proofs*
+
+**Target audience:** Undergraduate students in mathematics, computer science, physics and engineering.
+
+**Proposed size:** 60 chapters, approximately 700–900 pages.
+
+## **Part 1 — Foundations of Mathematical Discovery**
+
+1. What Is Experimental Mathematics?
+2. A History of Mathematical Experimentation
+3. Mathematical Intuition and Plausible Reasoning
+4. Conjectures, Counterexamples and Refutations
+5. Designing Reproducible Mathematical Experiments
+
+## **Part 2 — Computational Foundations**
+
+6. Python for Mathematical Research
+7. Symbolic Computation with SymPy
+8. Floating-Point and Arbitrary-Precision Arithmetic
+9. Numerical Stability and Error Analysis
+10. Interval Arithmetic and Verified Computation
+
+## **Part 3 — Mathematical Constants and Identity Discovery**
+
+11. Mathematical Constants: Pi, e and Beyond
+12. Continued Fractions and Number Representations
+13. Integer Relation Algorithms: PSLQ and LLL
+14. Computational Discovery of Mathematical Identities
+15. BBP Formulas and Digit Extraction
+
+## **Part 4 — Experimental Mathematical Analysis**
+
+16. Infinite Sequences and Limits
+17. Infinite Series and Convergence Acceleration
+18. Infinite Products and Special Functions
+19. Computational Integration and Quadrature
+20. Fourier Series, Transforms and Numerical Discovery
+
+## **Part 5 — Experimental Number Theory**
+
+21. Prime Numbers and Prime Gaps
+22. Modular Arithmetic and Congruences
+23. Diophantine Equations
+24. Integer Sequences and the Collatz Conjecture
+25. Zeta Functions and the Distribution of Primes
+
+## **Part 6 — Algebra, Combinatorics and Graph Theory**
+
+26. Experimental Polynomial Algebra
+27. Recurrence Relations and Generating Functions
+28. Integer Partitions and Combinatorial Identities
+29. Graph Enumeration and Graph Invariants
+30. Graph Coloring, Extremal Problems and Computational Searches
+
+## **Part 7 — Experimental Geometry and Topology**
+
+31. Classical Geometrical Conjectures
+32. Computational Geometry and Spatial Structures
+33. Möbius Transformations and Complex Geometry
+34. Computational Topology and Simplicial Complexes
+35. Persistent Homology and Topological Data Analysis
+
+## **Part 8 — Fractal Geometry**
+
+36. Classical Fractals and Recursive Constructions
+37. Iterated Function Systems
+38. Mandelbrot and Julia Sets
+39. Fractal Dimensions and Multifractals
+40. Random and Three-Dimensional Fractals
+
+## **Part 9 — Dynamical Systems and Chaos**
+
+41. Iterative Maps and Fixed Points
+42. Stability and Bifurcation Theory
+43. Period Doubling and Feigenbaum Constants
+44. Chaotic Dynamics and Strange Attractors
+45. Experimental Investigation of Nonlinear Systems
+
+## **Part 10 — Probability and Random Mathematical Structures**
+
+46. Monte Carlo Methods
+47. Random Walks and Brownian Motion
+48. Random Graphs and Percolation
+49. Random Matrix Theory
+50. Statistical Scaling and Emergent Mathematical Structures
+
+## **Part 11 — Computational Proof and Artificial Intelligence**
+
+51. Mathematical Coincidences and False Conjectures
+52. Exhaustive Searches and Computer-Assisted Proofs
+53. Constraint Solving, SAT and SMT
+54. Formal Proof Verification with Lean
+55. Artificial Intelligence and Automated Mathematical Discovery
+
+## **Part 12 — Research Methodology and Grand Challenges**
+
+56. The 100-Digit Computational Challenge
+57. Parallel and Distributed Mathematical Experiments
+58. Reproducing Landmark Mathematical Discoveries
+59. Open Mathematical Problems and Research Projects
+60. Writing and Publishing Experimental Mathematics Research
+
+# **5. Standard structure of every chapter**
+
+To achieve consistent academic quality, each chapter should contain:
+
+| Section                    | Purpose                                     |
+| -------------------------- | ------------------------------------------- |
+| Learning objectives        | Expected knowledge and skills               |
+| Historical background      | Origin and motivation                       |
+| Mathematical prerequisites | Necessary background                        |
+| Mathematical foundations   | Definitions and theorems                    |
+| Research question          | A specific problem to investigate           |
+| Experimental methodology   | Systematic computational approach           |
+| Algorithm                  | Mathematical and computational procedure    |
+| Python implementation      | Complete executable source code             |
+| Visualization              | Interpretation of results                   |
+| Observations               | Identification of significant patterns      |
+| Conjecture formulation     | Precise mathematical statements             |
+| Counterexample search      | Attempts to invalidate conjectures          |
+| Proof                      | Rigorous justification, where possible      |
+| Error analysis             | Reliability and limitations                 |
+| Exercises                  | Theoretical and computational problems      |
+| Research challenges        | Independent investigations                  |
+| References                 | Original papers and authoritative textbooks |
+
+## **6. How this textbook should differ from existing books**
+
+The following is my recommended design emphasis, not a numerical assessment of the existing publications.
+
+Mathematical theory and rigor
+
+30%
+
+Computational experimentation
+
+25%
+
+Conjectures and proofs
+
+20%
+
+Algorithms and Python implementation
+
+15%
+
+Historical context and research methodology
+
+10%
+
+### **Proposed deliverables**
+
+- 60 comprehensive chapters.
+- 300 or more reproducible computational experiments.
+- 600 mathematical and programming exercises.
+- 100 independent research problems.
+- High-quality mathematical illustrations.
+- Complete Python source code with automated tests.
+- Jupyter notebooks.
+- Mathematical derivations and proofs.
+- A companion GitHub repository.
+- A bibliography containing original mathematical research papers.
+
+## **7. Gold-standard validation criteria**
+
+Before considering any chapter complete, it should pass the following reviews:
+
+1. **Mathematical accuracy:** Every equation, theorem and proof must be checked.
+2. **Completeness:** All necessary definitions and assumptions must be included.
+3. **Computational correctness:** Every program must execute successfully.
+4. **Reproducibility:** Independent execution must reproduce the stated results within justified tolerances.
+5. **Pedagogical quality:** The material must be accessible to undergraduate students.
+6. **Research authenticity:** Established theorems must be distinguished from empirical observations, conjectures and open problems.
+7. **Reference integrity:** Citations must be real, relevant and verified.
+8. **Originality:** Explanations, exercises, illustrations and implementations should be independently developed rather than copied from existing textbooks.
+
+## **Final recommendation**
+
+The intellectual foundations of our textbook should rest primarily on five works:
+
+1. Borwein and Bailey — *Mathematics by Experiment*
+2. Borwein, Bailey and Girgensohn — *Experimentation in Mathematics*
+3. Pólya — *Mathematics and Plausible Reasoning*
+4. Lakatos — *Proofs and Refutations*
+5. Bornemann et al. — *The SIAM 100-Digit Challenge*
+
+The proposed 60-chapter textbook would extend these foundations through modern Python, reproducible computational research, rigorous numerical verification, computational topology, formal proof assistants and artificial intelligence.
+
+The ultimate objective is to teach **how mathematics is discovered, not merely how established mathematics is performed.**

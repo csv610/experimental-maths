@@ -1,0 +1,101 @@
+\chapter{What Is Experimental Mathematics?}
+\label{ch:01}
+
+\section*{Learning objectives}
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item distinguish a computed observation, a conjecture, and a proof;
+  \item state an experimentally investigated claim with a precise domain and quantifiers;
+  \item explain what a finite exhaustive computation establishes and what it leaves open;
+  \item use a simple exact computation to find evidence and search for counterexamples; and
+  \item document the limits and reproducibility of a computational experiment.
+\end{itemize}
+
+\section{An opening investigation}
+Take an even integer greater than 2. Can it always be written as the sum of two primes? For instance,
+\[
+  20=3+17=7+13.
+\]
+The strong Goldbach conjecture says that every even integer $n>2$ has such a representation. In quantified form,
+\[
+  \forall n\in\mathbb{Z},\quad (n>2\ \wedge\ 2\mid n)\Longrightarrow
+  \exists p,q\in\mathbb{Z}\; (p\text{ and }q\text{ are prime}\ \wedge\ n=p+q).
+\]
+The conjecture is a universal statement over infinitely many integers. A computer can check a finite initial range, but no finite range is the whole domain. As of the writing of this chapter, the strong Goldbach conjecture remains unproved; extensive computation supports it without settling it.\footnote{See the Stanford Encyclopedia of Philosophy entry cited under Further reading, especially its discussion of enumerative induction and Goldbach.}
+
+This makes Goldbach a useful first example. The question for the program is deliberately finite: \emph{For every even $n$ from 4 through a chosen bound $N$, can the program find primes $p\le q$ with $p+q=n$?} This is a precise computational task. It is not the full conjecture.
+
+\section{A brief historical note}
+Christian Goldbach proposed a related prime-sum claim in correspondence with Leonhard Euler in 1742. The modern strong, or binary, form used here says that every even integer greater than 2 is a sum of two primes. The distinction between this statement and the weak, or ternary, Goldbach conjecture matters: the latter says that every odd integer greater than 5 is a sum of three primes, with repetitions allowed, and was proved by Harald Helfgott. This chapter investigates only the strong form.
+
+\section{Prerequisites and mathematical background}
+We use the positive-integer convention for primes: an integer $p$ is prime if $p>1$ and its only positive divisors are 1 and $p$. Every integer in the program is represented exactly by Python's arbitrary-precision integer type. The algorithm uses the Sieve of Eratosthenes: begin by marking integers as possible primes, then cross out multiples of each prime, starting at its square. Starting at $p^2$ is valid because every smaller composite multiple of $p$ already has a smaller prime factor.
+
+The sieve gives a finite table of primality values up to $N$. To check an even $n$, it is enough to try primes $p\le n/2$ and inspect $n-p$. If $p>n/2$, the same unordered pair appears in reverse order. This convention counts a representation such as $3+17$ once, not twice.
+
+\section{Discovery, evidence, and proof}
+Experimental mathematics uses computation to explore mathematical objects, identify patterns, test conjectures, and sometimes help construct proofs. Computation has several roles, and they must not be confused:
+\begin{enumerate}
+  \item \textbf{Exploration:} a calculation suggests a pattern or a useful question.
+  \item \textbf{Finite verification:} an exhaustive, correct computation checks every object in a stated finite domain.
+  \item \textbf{Proof:} a deductive argument establishes the statement for every object in its stated domain.
+\end{enumerate}
+
+If this program finds a Goldbach representation for each even integer through $N$, it establishes that finite-range statement, assuming the implementation is correct. It does not establish the universal conjecture. If it reports an even $n$ with no representation, and the program and primality table are correct, that single admissible $n$ disproves the conjecture. This asymmetry is fundamental: a universal claim can be refuted by one counterexample, while checking any finite number of cases cannot by itself establish an infinite universal claim.
+
+A numerical observation should also be distinguished from an exact identity. Here, the computation uses exact integer arithmetic, so no rounding tolerance is involved. But exact arithmetic does not guarantee that the code matches the mathematics: an indexing error, an incomplete search, or a faulty sieve can still produce a wrong conclusion.
+
+\section{Algorithm and correctness checks}
+For a requested bound $N$, the program follows this procedure:
+\begin{enumerate}
+  \item Construct a Boolean table whose entry at $k$ records whether $k$ is prime, for $0\le k\le N$.
+  \item For each even $n=4,6,\ldots,N$, test $p=2,3,\ldots,\lfloor n/2\rfloor$.
+  \item Keep $(p,n-p)$ when both table entries are prime. The resulting list contains every unordered Goldbach representation of $n$ exactly once.
+  \item Report the representations, or stop and report $n$ if its list is empty.
+\end{enumerate}
+
+The sieve's key invariant is that after processing a prime $p$, every composite multiple of $p$ in the range that has not already been crossed out is marked composite. Any composite $m\le N$ has a prime factor at most $\sqrt m\le\sqrt N$, so processing primes through $\sqrt N$ marks every composite. Thus the table is correct if the loop and indexing are implemented as described. The representation search is exhaustive because every unordered pair of positive integers summing to $n$ has a smaller member at most $n/2$.
+
+For a practical implementation check, compare the sieve with direct trial division on a small bound. Then check the output for $N=20$ by hand. The program should report these counts:
+\[
+\begin{array}{c|rrrrrrrrr}
+n & 4&6&8&10&12&14&16&18&20\\\hline
+\#\{(p,q):p\le q,\ p+q=n\} & 1&1&1&2&1&2&2&2&2
+\end{array}
+\]
+In particular, $10$ has the two unordered representations $3+7$ and $5+5$.
+
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_01.py --limit 20} from the project root. The script prints every even number in the requested range and all of its unordered prime-pair representations. Increase the limit to explore a larger finite range. The running time and memory use grow with the bound, so this simple program is intended for classroom-scale experiments, not the enormous bounds in published computational verifications.
+
+\lstinputlisting{codes/chapter_01.py}
+
+\section{Visualizing the data}
+The program also prints a short text bar for each even integer, with one mark per representation. For the sample through 20, the bar lengths are
+\[
+  1,1,1,2,1,2,2,2,2.
+\]
+A conventional bar chart would show the same finite data. It can help compare representation counts, but it adds no cases beyond the finite list and cannot establish the claim for every even integer. State the plotted range and vertical scale; a truncated axis or omitted initial values can give a misleading impression.
+
+\section{Observations and conjecture}
+With $N=20$, the program finds at least one pair for each of the nine even numbers in its range. Its output also shows that representation counts vary: some of these integers have one representation and others have more. The observation is not that the counts rise monotonically; they do not. The claim being investigated is only that the count is nonzero for every tested even number.
+
+The output is consistent with the strong Goldbach conjecture. It is also consistent with many alternatives that agree below 20 but differ later. The run therefore illustrates evidence by enumeration, not a proof. Raising $N$ adds checked cases but leaves infinitely many unchecked cases.
+
+\section{Counterexample search and error analysis}
+A failed case deserves more scrutiny than a successful run. Before presenting it as a counterexample, independently verify that $n$ is even and greater than 2, verify the primality table for all candidates up to $n$, and confirm that the loop examined every possible $p\le n/2$. A second implementation using trial division can check the sieve on a modest range. For a large claimed counterexample, an independently checkable certificate or a proof that no pair exists would be essential.
+
+This example has no floating-point error and no sampling uncertainty: every operation is an exact integer operation and the loop is exhaustive on its finite domain. Its limitations are instead the finite bound, the correctness of the implementation, and the practical resource cost. These are different kinds of limitation and should be reported separately. The program accepts the bound as an explicit command-line argument, so the experiment can be reproduced without editing its source. Record the exact command, Python version, bound, and output when reporting a run.
+
+\section{Exercises and research directions}
+\begin{enumerate}[label=\arabic*.]
+  \item Run the program with $N=20$. Verify the nine representation counts by hand or with a separate short calculation.
+  \item Prove that restricting the search to $p\le n/2$ counts every unordered representation and does not omit any.
+  \item Modify the program to print only the first representation of each even number. State what information is lost and whether that affects the finite Goldbach check.
+  \item Deliberately introduce an indexing error into a copy of the program. Find a small input where the incorrect result appears, then explain why this is a program counterexample rather than a mathematical counterexample.
+  \item Find the smallest even number in a chosen interval that has the fewest Goldbach representations. State the interval and explain why this is a finite optimization result, not a claim about all even integers.
+  \item Propose a different conjecture suggested by the representation counts. Write it with explicit quantifiers and search for a small counterexample before treating the pattern as plausible.
+\end{enumerate}
+
+\section{Further reading}
+George Pólya's \emph{Mathematics and Plausible Reasoning} develops methods for forming and assessing plausible conjectures. Imre Lakatos's \emph{Proofs and Refutations} presents mathematical knowledge through conjecture, counterexample, and proof refinement. Harald A. Helfgott, ``The ternary Goldbach conjecture is true,'' arXiv:1312.7748 (2013), proves the weak Goldbach conjecture. For a discussion of enumeration as evidence and the binary Goldbach example, see the Stanford Encyclopedia of Philosophy, ``Non-Deductive Methods in Mathematics'' (substantive revision, 29 August 2025), \url{https://plato.stanford.edu/entries/mathematics-nondeductive/}.
