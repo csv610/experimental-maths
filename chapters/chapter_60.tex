@@ -1,32 +1,36 @@
 \chapter{Writing and Publishing Experimental Mathematics Research}
 \label{ch:60}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item structure an experimental mathematics paper with explicit separation between theorem, conjecture, and numerical evidence;
+  \item include complete reproducibility artifacts (code, commands, seeds, versions, and automated checks); and
+  \item run an automated structural audit across all 60 chapters and scripts in this textbook.
+\end{itemize}
 
-\section{Question and mathematical setting}
-A research report separates question, method, evidence, conjecture, and proof. Data and code should make the path from claim to result auditable. The working question is: \emph{Can a reader identify exactly which conclusions are proved and reproduce the evidence for the rest?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Publishing experimental mathematics demands the same discipline as writing a proof: every number must be reproducible, every negative result honestly reported, and every heuristic clearly labeled. Before submitting a paper or releasing a book repository, run automated checks verifying that every script exists, parses cleanly, and matches the stated tables and figures.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_60.py} from the repository root to verify all 60 chapter files and 60 companion Python scripts.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_60.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_60.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Checklist for publishing experimental research}
+\begin{enumerate}
+  \item \textbf{Claim hygiene:} label every statement as \emph{Theorem}, \emph{Finite Verification}, \emph{Conjecture}, or \emph{Observation}.
+  \item \textbf{Reproducibility package:} archive source code, exact CLI commands, PRNG seeds, software versions, and raw output logs.
+  \item \textbf{Independent checks:} validate critical numerical claims using a second algorithm or higher precision.
+  \item \textbf{Honest limits:} report runtime bounds, precision limits, and known failure cases.
+\end{enumerate}
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Run \texttt{codes/chapter\_60.py} and confirm that all 60 chapters and 60 scripts pass the syntax audit.
+  \item Extend \texttt{codes/chapter\_60.py} to execute a smoke test verifying each script exits with status 0.
+  \item Draft a short 2-page experimental mathematics note based on one exercise from this book, following the four-item checklist above.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Jonathan M. Borwein, David H. Bailey, and Roland Girgensohn, \emph{Experimentation in Mathematics} (A K Peters, 2004). \emph{Experimental Mathematics} (Taylor \& Francis journal).

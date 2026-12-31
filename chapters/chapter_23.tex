@@ -1,32 +1,28 @@
 \chapter{Diophantine Equations}
 \label{ch:23}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item use hash-table collision searches to find multi-representation sums of powers (taxicab numbers);
+  \item solve Pell's equation $x^2 - Dy^2 = 1$ for small non-square $D$; and
+  \item recognize when brute-force search fails (e.g., $D = 61$) and continued fractions are required.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Integer equations combine algebraic structure with discrete search. Bounds and congruence conditions reduce searches; a finite search proves only a bounded claim. The working question is: \emph{What invariant or bound can turn an exploratory search into a complete finite proof?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Diophantine equations seek integer solutions to polynomial equations. Two classic experimental favorites are $a^3 + b^3 = c^3 + d^3$ (producing Ramanujan's $1729 = 1^3 + 12^3 = 9^3 + 10^3$) and Pell's equation $x^2 - Dy^2 = 1$, whose fundamental solution can be shockingly large even for tiny $D$ (for $D = 61$, $x = 1{,}766{,}319{,}049$).
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_23.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_23.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_23.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Extend \texttt{find\_taxicab} to find the smallest number expressible as a sum of two cubes in \emph{three} distinct ways.
+  \item Explain why \texttt{solve\_pell(61)} fails with \texttt{max\_y = 10000}, then solve $x^2 - 61y^2 = 1$ using the continued fraction of $\sqrt{61}$.
+  \item Search for Pythagorean triples $a^2 + b^2 = c^2$ with $c \le 100$ and filter to primitive triples.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery, \emph{An Introduction to the Theory of Numbers}, 5th ed. (Wiley, 1991).

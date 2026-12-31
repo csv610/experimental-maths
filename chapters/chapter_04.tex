@@ -1,32 +1,62 @@
 \chapter{Conjectures, Counterexamples and Refutations}
 \label{ch:04}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item explain the logical asymmetry between confirming a universal statement and refuting it with a counterexample;
+  \item follow Imre Lakatos's cycle of conjecture, counterexample, and concept/hypothesis refinement;
+  \item distinguish a true mathematical counterexample from a bug or overflow artifact; and
+  \item write a targeted counterexample search in Python for a quantified number-theoretic claim.
+\end{itemize}
 
-\section{Question and mathematical setting}
-A conjecture is a precise claim with stated domains and quantifiers. A counterexample is a single admissible input that disproves a universal claim. The working question is: \emph{How can a search be designed to falsify a claim efficiently?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+In 1752, Christian Goldbach proposed a second conjecture in a letter to Leonhard Euler:
+\begin{quote}
+Every odd composite integer $n$ can be written as $n = p + 2k^2$, where $p$ is a prime and $k \ge 1$ is an integer.
+\end{quote}
+For example, $9 = 7 + 2\cdot 1^2$, $15 = 7 + 2\cdot 2^2$, and $21 = 3 + 2\cdot 3^2$. Checking the first hundred, then the first thousand odd composites yields no exception. Is this claim true for all odd composite integers?
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+In this chapter we also examine Fermat's conjecture that every Fermat number $F_n = 2^{2^n} + 1$ is prime. Both claims survived early hand calculation and fell cleanly to a single exact counterexample.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_04.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
+\section{A brief historical note}
+Pierre de Fermat verified $F_0 = 3, F_1 = 5, F_2 = 17, F_3 = 257$, and $F_4 = 65537$, and conjectured that all $F_n$ are prime. In 1732, Leonhard Euler factored $F_5 = 4294967297 = 641 \times 6700417$. Goldbach's other conjecture fared even longer: in 1856, Moritz Stern discovered the counterexample $5777$ (and $5993$ shortly thereafter). Imre Lakatos's \emph{Proofs and Refutations} (1976) showed that such refutations are not failures of mathematics—they are how definitions and theorems become sharper.
+
+\section{Prerequisites and mathematical background}
+A universal statement $\forall x \in D,\ P(x)$ is false if and only if $\exists x \in D,\ \neg P(x)$. Consequently:
+\begin{itemize}
+  \item A single verified $x \in D$ with $\neg P(x)$ completely refutes the conjecture.
+  \item A candidate counterexample must always be checked for \emph{admissibility} ($x \in D$) and \emph{correctness} ($\neg P(x)$ holds independently).
+\end{itemize}
+For Euler's factorization of $F_5$, we can verify $641 \mid F_5$ without even dividing $2^{32}+1$: note that $641 = 5^4 + 2^4 = 5 \cdot 2^7 + 1$, so $5 \cdot 2^7 \equiv -1 \pmod{641}$. Raising to the fourth power gives $5^4 \cdot 2^{28} \equiv 1$, and substituting $5^4 \equiv -2^4$ yields $-2^{32} \equiv 1 \pmod{641}$, i.e., $641 \mid (2^{32}+1)$.
+
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_04.py --limit 10000} from the repository root. The script checks Fermat numbers $F_0$ through $F_5$, then exhaustively searches all odd composites up to \texttt{--limit} for representations $p + 2k^2$ with $k \ge 1$.
+
 \lstinputlisting{codes/chapter_04.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
+\section{Observations and refutation}
+For Fermat numbers, the program confirms $F_0, \dots, F_4$ are prime and $F_5 = 641 \times 6700417$. For Goldbach's other conjecture up to $10{,}000$, the program discovers exactly two counterexamples:
+\[
+  5777 \quad \text{and} \quad 5993.
+\]
+No other counterexample exists below $10{,}000$. In fact, it is now known that if any third counterexample exists, it must be far larger (and these two are the only known ones if $p=1$ is excluded). Notice how sensitive the wording is: if we allow $k = 0$ (which would make $n = p$, impossible for composite $n$) the claim doesn't change; if we allow $p = 1$ (non-standard today), $5777 = 1 + 2 \cdot 53^2$ still fails!
 
 \section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+Every operation is exact integer arithmetic. Because a reported counterexample triggers a strong claim (``this conjecture is false''), verify both $5777$ and $5993$ independently:
+\begin{enumerate}
+  \item Confirm $5777 = 53 \times 109$ is odd and composite (and $5993 = 13 \times 461$).
+  \item Check $5777 - 2k^2$ for every integer $1 \le k \le 53$ and confirm none is prime.
+\end{enumerate}
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Verify by hand using the modular argument above that $641 \mid F_5$.
+  \item Run \texttt{codes/chapter\_04.py --limit 5000} and \texttt{--limit 6000}. How do your conclusions differ?
+  \item Confirm independently that $5777 = 53 \times 109$ and $5993 = 13 \times 461$, and print all values of $5777 - 2k^2$ along with their smallest prime factors.
+  \item Extend the search in \texttt{codes/chapter\_04.py} to \texttt{--limit 100000} (consider switching to a Sieve of Eratosthenes for speed). Are there any additional counterexamples?
+  \item Research P\'olya's conjecture on the Liouville function ($L(n) \le 0$ for all $n \ge 2$) and find its smallest counterexample ($906{,}150{,}257$).
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Imre Lakatos, \emph{Proofs and Refutations} (Cambridge University Press, 1976). Jonathan M. Borwein and David H. Bailey, \emph{Mathematics by Experiment}, 2nd ed. (A K Peters, 2008). Richard K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed. (Springer, 2004).

@@ -1,32 +1,35 @@
 \chapter{Mathematical Constants: Pi, e and Beyond}
 \label{ch:11}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item compute $e$ and $\pi$ to arbitrary decimal precision using fast-converging series;
+  \item compare rapid convergence (factorial / geometric) with slow logarithmic convergence ($\gamma$); and
+  \item distinguish proven irrational/transcendental constants from constants whose arithmetic nature remains open (such as $\gamma$).
+\end{itemize}
 
-\section{Question and mathematical setting}
-Constants arise as limits, integrals, series, and geometric quantities. Multiple representations provide independent checks and different convergence behavior. The working question is: \emph{How do convergence rate and numerical stability compare across representations of one constant?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Mathematical constants carry very different computational costs. The series $e = \sum_{k=0}^\infty 1/k!$ reaches 50 decimal digits in just 42 terms, and Machin's formula reaches 50 digits of $\pi$ in under 40 terms. By contrast, the defining limit for the Euler--Mascheroni constant
+\[
+  \gamma = \lim_{n \to \infty} \left(H_n - \ln n\right) = 0.57721566490153286\dots
+\]
+converges at rate $O(1/n)$, so $n = 100{,}000$ yields only about five correct digits.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_11.py --precision 50} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_11.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_11.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Observations and open problems}
+While $e$ and $\pi$ are both proven transcendental, it is still unknown whether $\gamma$ is even irrational. High-precision computation has ruled out rational representations with tiny denominators, motivating more sophisticated convergence-acceleration methods (see Chapter~17).
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Add the Euler--Maclaurin correction $-1/(2n) + 1/(12n^2)$ to \texttt{compute\_gamma\_naive} and observe how many digits improve at $n = 1000$.
+  \item Count how many terms \texttt{compute\_e(precision)} requires for \texttt{precision = 50, 100, 200}.
+  \item Research the status of the irrationality of $\gamma$, $\zeta(3)$ (Ap\'ery's constant), and Catalan's constant $G$.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Steven R. Finch, \emph{Mathematical Constants} (Cambridge University Press, 2003). Jonathan M. Borwein and David H. Bailey, \emph{Mathematics by Experiment}, 2nd ed. (A K Peters, 2008).

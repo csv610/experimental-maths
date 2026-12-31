@@ -1,32 +1,35 @@
 \chapter{Infinite Sequences and Limits}
 \label{ch:16}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item classify numerical convergence rates (algebraic, linear, quadratic);
+  \item compute Gauss's arithmetic--geometric mean (AGM) and verify its quadratic convergence; and
+  \item explain why a slowly converging sequence can mislead an experimenter about its limit.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Finite prefixes can suggest asymptotic behavior but cannot establish convergence. Differences, ratios, and scaled residuals reveal competing growth models. The working question is: \emph{Which normalization makes the limiting behavior visible, and how can it be justified?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Sequences converge at wildly different speeds. The classical limit $(1 + 1/n)^n \to e$ gains only one decimal digit per factor-of-10 increase in $n$. By contrast, Gauss's arithmetic--geometric mean iteration
+\[
+  a_{k+1} = \frac{a_k + b_k}{2}, \qquad b_{k+1} = \sqrt{a_k b_k}
+\]
+starting from $a_0 = 1, b_0 = 1/\sqrt{2}$ doubles its number of correct digits on every single step.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_16.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_16.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_16.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Observations}
+In just 4 iterations of AGM, the gap $|a_k - b_k|$ collapses below IEEE-754 machine precision ($< 10^{-15}$). Because $a_k$ decreases and $b_k$ increases toward the same limit $M(a_0, b_0)$, the pair $[b_k, a_k]$ simultaneously provides a certified enclosure of the limit.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Prove that $b_k \le b_{k+1} \le a_{k+1} \le a_k$ for all $k \ge 0$ when $0 < b_0 \le a_0$.
+  \item Show empirically that the ratio of consecutive errors $e_{k+1} / e_k^2$ for AGM is bounded.
+  \item Verify numerically that $M(1, 1/\sqrt{2}) = \frac{\pi}{2 K(1/\sqrt{2})}$, linking AGM to elliptic integrals and the Gauss--Legendre $\pi$ algorithm.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Jonathan M. Borwein and Peter B. Borwein, \emph{Pi and the AGM} (Wiley, 1987).

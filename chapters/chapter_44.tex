@@ -1,32 +1,28 @@
 \chapter{Chaotic Dynamics and Strange Attractors}
 \label{ch:44}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item compute the Lyapunov exponent $\lambda = \lim_{N \to \infty} \frac{1}{N}\sum_{k=0}^{N-1} \ln |f'(x_k)|$;
+  \item distinguish periodic ($\lambda < 0$) from chaotic ($\lambda > 0$) regimes; and
+  \item verify $\lambda = \ln 2$ at $r = 4$ for the logistic map.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Sensitive dependence makes long trajectories hard to predict while invariant statistics may remain measurable. Numerical integration adds discretization error. The working question is: \emph{How do nearby trajectories separate, and which summary statistics remain stable?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Sensitive dependence on initial conditions means nearby orbits separate exponentially as $|\delta x_n| \approx |\delta x_0| e^{\lambda n}$. The Lyapunov exponent $\lambda$ measures the average exponential growth rate. For the logistic map at $r = 4$, conjugacy to the tent map proves $\lambda = \ln 2 \approx 0.693147$.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_44.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_44.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_44.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Compare two orbits of $x \mapsto 4x(1-x)$ starting at $x_0 = 0.3$ and $x_0 = 0.3 + 10^{-10}$; record when their difference exceeds $0.1$.
+  \item Explain why $\lambda < 0$ inside the period-3 window near $r = 3.83$.
+  \item Simulate the H\'enon map $(x, y) \mapsto (1 - 1.4x^2 + y, 0.3x)$ and verify it stays bounded.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Kathleen T. Alligood, Tim D. Sauer, and James A. Yorke, \emph{Chaos: An Introduction to Dynamical Systems} (Springer, 1996).

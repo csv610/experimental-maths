@@ -1,32 +1,28 @@
 \chapter{Monte Carlo Methods}
 \label{ch:46}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item estimate definite integrals via seeded Monte Carlo sampling;
+  \item implement antithetic variates to reduce estimator variance on monotone integrands; and
+  \item verify $O(N^{-1/2})$ convergence across repeated random seeds.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Monte Carlo estimates use sampling to approximate quantities. Standard errors describe sampling variability under assumptions and do not cover model or coding errors. The working question is: \emph{How does uncertainty shrink with sample count, and does a confidence interval calibrate?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+For $I = \int_0^1 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}\operatorname{erf}(1)$, replacing independent samples $U$ with negatively correlated pairs $(U, 1 - U)$ cancels much of the linear variation of the integrand at zero extra sampling cost.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_46.py --samples 10000 --seed 101} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_46.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_46.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Run \texttt{codes/chapter\_46.py} across 20 different seeds and compare the empirical standard deviation of plain vs. antithetic MC.
+  \item Explain why antithetic variates work well on monotone functions and poorly on symmetric functions like $\sin(\pi x)$ on $[0, 1]$.
+  \item Implement stratified sampling with $k = 10$ equal subintervals on $[0, 1]$ and compare its variance.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Christian P. Robert and George Casella, \emph{Monte Carlo Statistical Methods}, 2nd ed. (Springer, 2004).

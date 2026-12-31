@@ -1,16 +1,43 @@
-"""Sieve primes and summarize gaps in a finite interval."""
-from math import isqrt
+"""Chapter 22: Modular Arithmetic and Congruences.
 
-def primes_to(n):
-    sieve=bytearray(b"\x01")*(n+1)
-    if n>=0: sieve[0]=0
-    if n>=1: sieve[1]=0
-    for p in range(2,isqrt(n)+1):
-        if sieve[p]: sieve[p*p:n+1:p]=b"\x00"*((n-p*p)//p+1)
-    return [k for k in range(2,n+1) if sieve[k]]
+Verify Fermat's Little Theorem (a^(p-1) == 1 mod p), detect Carmichael numbers
+(composite numbers n where a^(n-1) == 1 mod n for all gcd(a, n) == 1),
+such as 561, 1105, and 1729.
 
-def main(limit=1000):
-    ps=primes_to(limit); gaps=[b-a for a,b in zip(ps,ps[1:])]
-    print("count:",len(ps),"max gap:",max(gaps,default=0),"first gaps:",gaps[:20])
+Usage:
+    python3 codes/chapter_22.py --limit 2000
+"""
+from __future__ import annotations
 
-if __name__ == "__main__": main()
+import argparse
+import math
+
+
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    return all(n % d for d in range(2, math.isqrt(n) + 1))
+
+
+def is_carmichael(n: int) -> bool:
+    if n < 2 or is_prime(n):
+        return False
+    for a in range(2, n):
+        if math.gcd(a, n) == 1 and pow(a, n - 1, n) != 1:
+            return False
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Find Carmichael numbers.")
+    parser.add_argument("--limit", type=int, default=2000)
+    args = parser.parse_args()
+
+    found = [n for n in range(9, args.limit + 1, 2) if is_carmichael(n)]
+    print(f"Carmichael numbers up to {args.limit}: {found}")
+    for c in found:
+        print(f"  n={c}: 2^(n-1) mod n = {pow(2, c - 1, c)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,32 +1,46 @@
 \chapter{Python for Mathematical Research}
 \label{ch:06}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item choose between \texttt{int}, \texttt{Fraction}, \texttt{Decimal}, and \texttt{float} for a mathematical experiment;
+  \item write concise, exact algebraic checks using comprehensions and \texttt{functools.lru\_cache};
+  \item avoid silent floating-point contamination in exact integer or rational identities; and
+  \item structure a Python script with type annotations and a reproducible command-line interface.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Good research code makes mathematical objects and invariants visible. Functions, tests of assumptions, and exact integer arithmetic make experiments easier to audit. The working question is: \emph{How should an implementation be organized so its mathematical meaning remains inspectable?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Consider Nicomachus's theorem:
+\[
+  \sum_{k=1}^{n} k^3 = \left(\sum_{k=1}^{n} k\right)^2 = \left(\frac{n(n+1)}{2}\right)^2,
+\]
+and the harmonic numbers $H_n = \sum_{k=1}^{n} \frac{1}{k}$. In floating-point arithmetic, $H_n$ loses exact denominator structure immediately; with \texttt{fractions.Fraction}, every sum remains an exact reduced rational number.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Exact types in the Python standard library}
+Python provides three exact numeric types before any third-party package is needed:
+\begin{enumerate}
+  \item \texttt{int}: arbitrary-precision integers (never overflow silently).
+  \item \texttt{fractions.Fraction}: exact reduced rational numbers $p/q$.
+  \item \texttt{decimal.Decimal}: arbitrary-precision base-10 floating point.
+\end{enumerate}
+Using \texttt{//} (floor division) instead of \texttt{/} prevents accidental promotion of an exact integer expression to an IEEE-754 \texttt{float}.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_06.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_06.py --limit 25} from the repository root.
+
 \lstinputlisting{codes/chapter_06.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Observations and proof note}
+The script verifies Nicomachus's identity for $1 \le n \le 25$ and prints exact harmonic fractions such as $H_{10} = \frac{7381}{2520}$. Remember that finite verification only tests the declared range; induction proves Nicomachus's identity for all $n \ge 1$.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Prove Nicomachus's identity $\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2$ by mathematical induction.
+  \item For which $n \ge 2$ is $H_n$ an integer? Use \texttt{harmonic(n)} to test $n \le 30$, then prove your answer using the highest power of $2$ in $\{1, \dots, n\}$.
+  \item Replace recursive \texttt{harmonic(n)} with an iterative loop and explain why recursion fails for large $n$.
+  \item Verify Faulhaber's formula for $\sum_{k=1}^{n} k^4$ up to $n = 100$ using exact \texttt{Fraction} arithmetic.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Python Software Foundation, \emph{The Python Standard Library: \texttt{fractions}, \texttt{decimal}, and \texttt{functools}}. Ronald L. Graham, Donald E. Knuth, and Oren Patashnik, \emph{Concrete Mathematics}, 2nd ed. (Addison-Wesley, 1994).

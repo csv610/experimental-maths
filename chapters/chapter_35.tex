@@ -1,32 +1,28 @@
 \chapter{Persistent Homology and Topological Data Analysis}
 \label{ch:35}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item build a 0-dimensional Vietoris--Rips filtration from a finite metric space;
+  \item extract $H_0$ persistence pairs $(0, d)$ using Kruskal-style union--find; and
+  \item distinguish persistent topological features (long bars) from short-lived noise.
+\end{itemize}
 
-\section{Question and mathematical setting}
-A filtration tracks homology across scale. Persistence summaries depend on metric, sampling, and parameter choices rather than revealing a unique shape by themselves. The working question is: \emph{Which topological features persist across scales, and are they stable under resampling?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Topological data analysis (TDA) tracks how connected components, loops, and voids appear and merge as a distance threshold $\varepsilon$ grows. For a point cloud with two well-separated clusters, $H_0$ persistent homology produces short bars corresponding to intra-cluster merges and one long bar measuring the gap between the clusters.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_35.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_35.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_35.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Add a third cluster at $(0, 10)$ and predict the resulting $H_0$ persistence pairs before running the script.
+  \item Explain the exact equivalence between $H_0$ persistence death times and the edge weights of a minimum spanning tree.
+  \item Discuss how persistent $H_1$ features distinguish points sampled near a circle from points sampled uniformly in a disk.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Gunnar Carlsson, ``Topology and Data,'' \emph{Bulletin of the AMS} 46(2), 255--308 (2009).

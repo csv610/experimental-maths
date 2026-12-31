@@ -1,32 +1,43 @@
 \chapter{Numerical Stability and Error Analysis}
 \label{ch:09}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item distinguish forward error, backward error, and condition number;
+  \item recognize catastrophic cancellation when subtracting nearly equal floating-point numbers;
+  \item reformulate algebraically equivalent expressions to preserve full precision; and
+  \item validate a floating-point algorithm against a high-precision reference.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Conditioning describes sensitivity of a problem; stability describes sensitivity of an algorithm. Residuals, forward error, and backward error answer different questions. The working question is: \emph{Can two algebraically equivalent formulas behave very differently numerically?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+For $x^2 + bx + 1 = 0$ with $b = 10^8$, the smaller root is approximately $-10^{-8}$. The standard quadratic formula computes
+\[
+  x_+ = \frac{-b + \sqrt{b^2 - 4}}{2},
+\]
+which subtracts two numbers that agree in their first 16 decimal digits—destroying almost every significant digit in IEEE-754 binary64 arithmetic.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Algebraic stabilization}
+Rationalizing the numerator yields the algebraically identical Citardauq form:
+\[
+  x_+ = \frac{-b + \sqrt{b^2 - 4ac}}{2a} = \frac{2c}{-b - \sqrt{b^2 - 4ac}} \quad (b > 0).
+\]
+No nearly equal numbers are subtracted, so full machine precision is preserved regardless of how large $b$ becomes.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_09.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_09.py} from the repository root to compare relative errors of both formulas against an 80-digit \texttt{Decimal} reference.
+
 \lstinputlisting{codes/chapter_09.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Observations and error analysis}
+As $b$ increases from $10^2$ to $10^8$, the naive formula loses roughly $2\log_{10} b$ digits of accuracy, reaching complete loss of precision at $b = 10^8$. The stabilized formula maintains relative error near machine epsilon ($\approx 10^{-16}$) across the entire range.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Run \texttt{codes/chapter\_09.py} and plot $\log_{10}(\text{relative error})$ against $\log_{10}(b)$ for both methods.
+  \item Write a general \texttt{quadratic\_roots(a, b, c)} function that handles both $b > 0$ and $b < 0$ without cancellation.
+  \item Investigate catastrophic cancellation in $(1 - \cos x)/x^2$ as $x \to 0$, and stabilize it using $2\sin^2(x/2)/x^2$.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Nicholas J. Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed. (SIAM, 2002). Richard L. Burden, J. Douglas Faires, and Annette M. Burden, \emph{Numerical Analysis}, 10th ed. (Cengage, 2016).

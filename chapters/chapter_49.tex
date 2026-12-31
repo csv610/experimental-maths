@@ -1,32 +1,28 @@
 \chapter{Random Matrix Theory}
 \label{ch:49}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item sample $2 \times 2$ Gaussian Orthogonal Ensemble (GOE) real symmetric matrices;
+  \item observe eigenvalue repulsion near $s = 0$ compared with Poisson spacing; and
+  \item connect the Wigner surmise $P(s) = \frac{\pi}{2} s e^{-\pi s^2 / 4}$ to numerical histograms.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Eigenvalue experiments reveal spectral patterns across ensembles. Matrix size, scaling, and sampling choices determine which comparisons are meaningful. The working question is: \emph{Which spectral statistics stabilize as dimension increases?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+If two real numbers are chosen independently, their gap is most likely near $0$. By contrast, the eigenvalues $\lambda_1 \le \lambda_2$ of a random symmetric $2 \times 2$ GOE matrix $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$ satisfy $\lambda_2 - \lambda_1 = \sqrt{(a - d)^2 + 4b^2}$. Because two independent terms must vanish simultaneously, small gaps are suppressed—a phenomenon called \emph{level repulsion}.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_49.py --trials 5000 --seed 17} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_49.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_49.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Verify that the normalized spacing density integrates to $1$ and has mean $1$.
+  \item Compare the fraction of spacings in $[0, 0.5)$ for GOE ($\approx 17.8\%$) against exponential/Poisson spacing ($1 - e^{-0.5} \approx 39.3\%$).
+  \item Research Montgomery's pair correlation conjecture linking random matrix eigenvalues to the zeros of $\zeta(s)$.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Madan Lal Mehta, \emph{Random Matrices}, 3rd ed. (Academic Press, 2004).

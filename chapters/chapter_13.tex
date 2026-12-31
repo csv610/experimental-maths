@@ -1,32 +1,36 @@
 \chapter{Integer Relation Algorithms: PSLQ and LLL}
 \label{ch:13}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item state the integer relation problem for a real vector $(x_1, \dots, x_n)$;
+  \item explain how integer relation detection discovers minimal polynomials and closed-form identities from high-precision values;
+  \item recognize why a small residual must always be followed by an independent symbolic proof; and
+  \item distinguish brute-force bounded search from polynomial-time lattice/reduction algorithms (PSLQ and LLL).
+\end{itemize}
 
-\section{Question and mathematical setting}
-Integer-relation algorithms search for small integer vectors nearly annihilating a numerical vector. A discovered relation is a conjecture until independently proved. The working question is: \emph{How does precision and a coefficient bound affect whether a candidate relation is credible?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Given real numbers $x_1, \dots, x_n$, an \emph{integer relation} is a nonzero vector $(a_1, \dots, a_n) \in \mathbb{Z}^n$ such that
+\[
+  a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = 0.
+\]
+If we take $x = (1, \alpha, \alpha^2, \dots, \alpha^d)$, an integer relation reveals a polynomial of degree at most $d$ satisfied by $\alpha$. For $\alpha = \varphi = (1+\sqrt{5})/2$, we recover $x^2 - x - 1 = 0$; for $\alpha = \sqrt{2} + \sqrt{3}$, we recover $x^4 - 10x^2 + 1 = 0$.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_13.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_13.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_13.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{From detection to proof}
+Algorithms such as PSLQ (Ferguson--Bailey--Arno) and LLL (Lenstra--Lenstra--Lov\'asz) find integer relations in high-precision arithmetic with remarkable efficiency. Crucially, they never prove a relation on their own: they output a candidate integer vector whose residual is smaller than the working precision tolerance, which you must then verify symbolically (for example, by squaring $\alpha = \sqrt{2} + \sqrt{3}$ twice).
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Verify algebraically that $(\sqrt{2} + \sqrt{3})^4 - 10(\sqrt{2} + \sqrt{3})^2 + 1 = 0$.
+  \item Extend \texttt{codes/chapter\_13.py} to search for degree-2 relations of $\sqrt{2} - 1$ and $1 + \sqrt{3}$.
+  \item Discuss why spurious relations occur when the working precision (in digits) is too small compared to $n \log_{10}(\max |a_i|)$.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+David H. Bailey and Jonathan M. Borwein, ``PSLQ: An Algorithm to Discover Integer Relations,'' \emph{Computing in Science \& Engineering} 2(1), 65--73 (2000). A. K. Lenstra, H. W. Lenstra Jr., and L. Lov\'asz, ``Factoring polynomials with rational coefficients,'' \emph{Mathematische Annalen} 261, 515--534 (1982).

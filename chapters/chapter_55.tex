@@ -1,32 +1,28 @@
 \chapter{Artificial Intelligence and Automated Mathematical Discovery}
 \label{ch:55}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item use finite-difference tables to automate polynomial conjecture discovery;
+  \item separate hypothesis generation (search, heuristics, machine learning) from verification (exact proof or formal kernel); and
+  \item evaluate AI-proposed mathematical claims with the same skepticism applied to any empirical conjecture.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Machine learning and symbolic search can propose lemmas, formulas, or strategies. Evaluation must guard against leakage, unverifiable outputs, and reproducibility failures. The working question is: \emph{How can generated conjectures be ranked by novelty, simplicity, and proof tractability?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Modern AI systems can propose conjectures, guide theorem-proving searches, and discover faster matrix-multiplication algorithms. Yet every generated hypothesis—whether from a neural network or a finite-difference table—must pass the exact same standard: precise statement, counterexample search, and deductive (or formally verified) proof.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_55.py} from the repository root to automatically detect that $1^2 + 2^2 + \cdots + n^2$ is a degree-3 polynomial in $n$.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_55.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_55.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Test \texttt{finite\_differences} on the sequence of Moser circle regions $1, 2, 4, 8, 16, 31, 57$ and detect its polynomial degree.
+  \item Test \texttt{finite\_differences} on $2^n$: explain why no finite difference row ever becomes constant.
+  \item Research how AI-assisted proof search (such as AlphaProof) pairs reinforcement learning with the Lean~4 kernel.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Alex Davies et al., ``Advancing mathematics by guiding human intuition with AI,'' \emph{Nature} 600, 70--74 (2021).

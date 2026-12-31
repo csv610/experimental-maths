@@ -1,16 +1,49 @@
-"""Sieve primes and summarize gaps in a finite interval."""
-from math import isqrt
+"""Chapter 23: Diophantine Equations.
 
-def primes_to(n):
-    sieve=bytearray(b"\x01")*(n+1)
-    if n>=0: sieve[0]=0
-    if n>=1: sieve[1]=0
-    for p in range(2,isqrt(n)+1):
-        if sieve[p]: sieve[p*p:n+1:p]=b"\x00"*((n-p*p)//p+1)
-    return [k for k in range(2,n+1) if sieve[k]]
+Search for:
+  1. Ramanujan's taxicab number (smallest integer expressible as a sum of
+     two positive cubes in two distinct ways: 1729 = 1^3+12^3 = 9^3+10^3).
+  2. Fundamental solutions to Pell's equation x^2 - D*y^2 = 1 for small D.
 
-def main(limit=1000):
-    ps=primes_to(limit); gaps=[b-a for a,b in zip(ps,ps[1:])]
-    print("count:",len(ps),"max gap:",max(gaps,default=0),"first gaps:",gaps[:20])
+Usage:
+    python3 codes/chapter_23.py
+"""
+from __future__ import annotations
 
-if __name__ == "__main__": main()
+import math
+from collections import defaultdict
+
+
+def find_taxicab(max_base: int = 20) -> list[tuple[int, list[tuple[int, int]]]]:
+    sums: dict[int, list[tuple[int, int]]] = defaultdict(list)
+    for a in range(1, max_base + 1):
+        for b in range(a, max_base + 1):
+            sums[a**3 + b**3].append((a, b))
+    return sorted((n, pairs) for n, pairs in sums.items() if len(pairs) >= 2)
+
+
+def solve_pell(d: int, max_y: int = 10000) -> tuple[int, int] | None:
+    if math.isqrt(d) ** 2 == d:
+        return None
+    for y in range(1, max_y + 1):
+        x2 = d * y * y + 1
+        x = math.isqrt(x2)
+        if x * x == x2:
+            return (x, y)
+    return None
+
+
+def main() -> None:
+    taxi = find_taxicab(20)
+    print("Taxicab numbers (two distinct sums of two cubes):")
+    for n, pairs in taxi[:3]:
+        print(f"  {n}: {pairs}")
+
+    print("\nFundamental solutions to Pell's equation x^2 - D*y^2 = 1:")
+    for d in (2, 3, 5, 7, 13):
+        sol = solve_pell(d)
+        print(f"  D={d:2d}: {sol}")
+
+
+if __name__ == "__main__":
+    main()

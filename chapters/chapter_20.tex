@@ -1,32 +1,32 @@
 \chapter{Fourier Series, Transforms and Numerical Discovery}
 \label{ch:20}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item compute the Discrete Fourier Transform (DFT) and extract dominant frequency components;
+  \item observe the Gibbs phenomenon near a jump discontinuity; and
+  \item connect Fourier coefficients to exact series identities (such as Parseval's theorem).
+\end{itemize}
 
-\section{Question and mathematical setting}
-Fourier coefficients expose periodic structure and regularity. Sampling, aliasing, and endpoint behavior constrain what a finite transform can show. The working question is: \emph{Which features of a signal survive a finite sample and which are artifacts?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Fourier analysis decomposes complex signals and functions into orthogonal sinusoids. For a square wave of amplitude $1$, the Fourier sine series is
+\[
+  s_H(x) = \frac{4}{\pi} \sum_{m=0}^{H-1} \frac{\sin((2m+1)x)}{2m+1}.
+\]
+Even as $H \to \infty$, the maximum near the jump at $x = 0$ does \emph{not} converge to $1$; it approaches the Wilbraham--Gibbs constant $\frac{2}{\pi}\operatorname{Si}(\pi) \approx 1.17898$.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_20.py} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_20.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_20.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Verify Parseval's theorem $\sum_{k=0}^{N-1} |x_k|^2 = \frac{1}{N} \sum_{k=0}^{N-1} |X_k|^2$ on the signal in \texttt{codes/chapter\_20.py}.
+  \item Use the Fourier series of $f(x) = x$ on $(-\pi, \pi)$ and Parseval's theorem to derive $\zeta(2) = \pi^2/6$.
+  \item Measure the runtime of naive $O(N^2)$ DFT versus a recursive Cooley--Tukey FFT for $N = 256, 512, 1024$.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Elias M. Stein and Rami Shakarchi, \emph{Fourier Analysis: An Introduction} (Princeton University Press, 2003).

@@ -1,32 +1,35 @@
 \chapter{Computational Discovery of Mathematical Identities}
 \label{ch:14}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item recognize rational multiples of $\pi^2$ and $\ln 2$ from high-precision partial sums;
+  \item relate alternating Dirichlet eta values $\eta(s)$ to zeta values $\zeta(s)$; and
+  \item move systematically from a numerical observation to an algebraic proof.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Identity discovery combines data, a language of candidate expressions, and exact verification. Search spaces must be described to avoid cherry-picking. The working question is: \emph{Can a simple expression explain a sequence of high-precision observations?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Compute the partial sums $S_N = \sum_{k=1}^{N} 1/k^2$ and $A_N = \sum_{k=1}^{N} (-1)^{k+1}/k^2$. As $N$ grows, $S_N \to \pi^2/6 \approx 1.644934$ and $A_N \to \pi^2/12 \approx 0.822467$. Their ratio approaches $1/2$ exactly.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_14.py --terms 10000} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_14.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_14.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+\section{Exact relationship and proof}
+Splitting $S = \sum_{k=1}^\infty 1/k^2$ into odd and even terms shows
+\[
+  \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k^2} = S - 2\sum_{m=1}^\infty \frac{1}{(2m)^2} = S - \frac{1}{2}S = \frac{1}{2}S.
+\]
+The same argument yields $\eta(s) = (1 - 2^{1-s})\zeta(s)$ for all $\operatorname{Re}(s) > 1$.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Compute $S_N$ and $A_N$ for $N = 10^2, 10^3, 10^4, 10^5$ and verify that the truncation error of $S_N$ behaves like $1/N$.
+  \item Numerically test $\zeta(4) = \pi^4/90$ and compute $\eta(4)/\zeta(4)$, comparing against $1 - 2^{-3} = 7/8$.
+  \item Research Ap\'ery's constant $\zeta(3)$: why is no rational multiple of $\pi^3$ known for it?
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Jonathan M. Borwein, David H. Bailey, and Roland Girgensohn, \emph{Experimentation in Mathematics} (A K Peters, 2004).

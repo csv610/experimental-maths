@@ -1,32 +1,28 @@
 \chapter{Exhaustive Searches and Computer-Assisted Proofs}
 \label{ch:52}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item implement an exhaustive backtracking search with constraint sets;
+  \item explain the trust boundary of a computer-assisted proof (algorithm correctness, independent verification, certificates); and
+  \item cite landmark computer-assisted proofs such as the Four Color Theorem and Kepler conjecture.
+\end{itemize}
 
-\section{Question and mathematical setting}
-A finite exhaustive proof requires a complete search space, sound pruning, and independently checkable certificates. Computation is part of the proof only when these are justified. The working question is: \emph{What certificate lets a verifier check the result without trusting the search implementation?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+An exhaustive search becomes a valid proof only when the search space is completely covered, pruning rules are proven sound, and the implementation is verified independently. On a classroom scale, backtracking proves that the 8-queens puzzle has exactly $92$ solutions.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_52.py --n 8} from the repository root.
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_52.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
 \lstinputlisting{codes/chapter_52.py}
-
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
-
-\section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Run \texttt{codes/chapter\_52.py} for $N = 1, 2, 3, 4, 5, 6, 7, 8$ and verify the sequence $1, 0, 0, 2, 10, 4, 40, 92$.
+  \item Add symmetry breaking (restrict the first queen to the first half of columns) and verify you obtain the same total count.
+  \item Discuss how independent double-checking made the proof of the Four Color Theorem (Appel--Haken, 1976; Robertson et al., 1997; Gonthier in Coq, 2005) trustworthy.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+Thomas C. Hales et al., ``A Formal Proof of the Kepler Conjecture,'' \emph{Forum of Mathematics, Pi} 5:e2 (2017).

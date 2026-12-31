@@ -1,32 +1,69 @@
 \chapter{Mathematical Intuition and Plausible Reasoning}
 \label{ch:03}
+
 \section*{Learning objectives}
-After this chapter, you should be able to explain the central method, design a computational investigation with explicit assumptions, and distinguish observations from proved conclusions.
+By the end of this chapter, you should be able to:
+\begin{itemize}
+  \item apply P\'olya's patterns of plausible inference (analogy, specialization, generalization, and induction) to computational data;
+  \item distinguish between a high empirical success rate and a deductive proof;
+  \item identify why a non-constant integer polynomial cannot produce only primes;
+  \item use a reproducible script to locate the exact first failure of a seductive pattern; and
+  \item document how parameter choices affect intuitive impressions.
+\end{itemize}
 
-\section{Question and mathematical setting}
-Analogy, induction, dimensional checks, and special cases generate candidate explanations. Their value depends on making the hidden assumptions explicit. The working question is: \emph{Which transformations preserve a pattern, and which merely make a small data set look persuasive?} This question is intentionally narrower than a headline conjecture. State the domain, input range, and meaning of every computed quantity before running an experiment. If a term such as ``large'', ``random'', or ``approximately'' appears, replace it with a parameter or a measurable criterion.
+\section{An opening investigation}
+Consider the quadratic polynomial
+\[
+  f(n) = n^2 + n + 41.
+\]
+For $n = 0, 1, 2, 3, 4$, we obtain $41, 43, 47, 53, 61$—all prime. A quick computation extends this streak to $n = 10, 20, 30$, and even $n = 39$, giving forty consecutive prime values without a single exception. An incautious observer using naive enumerative induction might conclude that $f(n)$ is always prime.
 
-\section{A disciplined experiment}
-Begin with a small hand-checkable case. Implement the mathematical definition directly, then add optimizations only after comparing their outputs against the direct version. Record parameters and preserve raw output. Vary one parameter at a time; otherwise a change in the result has no clear cause. Plotting can reveal structure, but the axes, scale, finite resolution, and omitted cases are part of the evidence.
+Our working question is: \emph{How far does the prime-generating streak of $f(n) = n^2 + n + 41$ persist, and why must it eventually fail?}
 
-\subsection{Companion program}
-The file \texttt{codes/chapter\_03.py} is a reproducible starting experiment. Run it from the repository root. Its output is finite evidence. Modify the bound or parameter, record the change, and check an independent small case by hand or by a second method.
+\section{A brief historical note}
+Leonhard Euler noticed $f(n) = n^2 + n + 41$ in 1772 and celebrated its unusually long run of primes. Two centuries later, George P\'olya's \emph{Mathematics and Plausible Reasoning} (1954) formalized the logic of such discoveries: repeated verification makes a conjecture \emph{more credible}, never \emph{certain}. In experimental mathematics, intuition suggests where to look; computation measures the evidence; and proof explains both the streak and its inevitable failure.
+
+\section{Prerequisites and mathematical background}
+We assume familiarity with divisibility, prime numbers, and basic polynomial evaluation over $\mathbb{Z}$. A key observation is that a polynomial with integer coefficients respects divisibility: if $m \mid (a - b)$, then $m \mid (f(a) - f(b))$.
+
+\section{Why a polynomial cannot produce only primes}
+Before running any large search, a three-line deductive argument settles the universal question:
+\begin{itemize}
+  \item Let $c = f(0) = 41$.
+  \item For any integer $k \ge 1$, evaluate $f(kc) = (kc)^2 + kc + c = c(k^2 c + k + 1)$.
+  \item Thus $c = 41$ divides $f(41k)$ for every integer $k$. At $k = 1$, $f(41) = 41 \cdot 43$, which is composite.
+\end{itemize}
+Even sooner, at $n = 40$, we have
+\[
+  f(40) = 40^2 + 40 + 41 = 40(40 + 1) + 41 = 41^2,
+\]
+so the very first failure occurs at $n = 40$, not $n = 41$. In general, the same argument shows that no non-constant polynomial $g(n) \in \mathbb{Z}[n]$ can take only prime values for all $n \in \mathbb{Z}_{\ge 0}$.
+
+\section{Companion Python experiment}
+Run \texttt{python3 codes/chapter\_03.py --limit 60} from the repository root. The script evaluates $f(n)$ for $0 \le n \le N$, tests each value by exact trial division, and reports the smallest prime factor of the first composite outputs.
+
 \lstinputlisting{codes/chapter_03.py}
 
-\section{Interpreting evidence}
-A successful finite run supports only the tested cases and the assumptions encoded by the program. A failure can refute a universal conjecture if the input is admissible and the computation is correct. A nonfailure does not prove the conjecture. To strengthen the result, derive an invariant, obtain a bound, establish an error estimate, or reduce the claim to a theorem whose hypotheses can be checked.
+\section{Observations and conjecture refinement}
+With \texttt{--limit 39}, the script reports 40 out of 40 values prime (100.0\%). With \texttt{--limit 60}, it immediately catches the failure at $n = 40$ ($f(40) = 1681 = 41 \times 41$) and $n = 41$ ($f(41) = 1763 = 41 \times 43$), followed by $n = 44$ ($f(44) = 2021 = 43 \times 47$) and $n = 49$ ($f(49) = 2491 = 47 \times 53$).
+
+Notice how P\'olya's plausible reasoning works in two stages:
+\begin{enumerate}
+  \item \textbf{Specialization and pattern recognition:} The unusually high prime density on $[0, 39]$ is genuine and demands an algebraic explanation (it is linked to the class number of $\mathbb{Q}(\sqrt{-163})$ being $1$).
+  \item \textbf{Refutation and structural insight:} Once $n = 40$ breaks the universal claim, the refined question becomes: \emph{Which integers $c$ give polynomials $n^2 + n + c$ that remain prime for all $0 \le n \le c - 2$?}
+\end{enumerate}
 
 \section{Error, scope, and reproducibility}
-Identify exact arithmetic, approximate arithmetic, sampling uncertainty, and model assumptions separately. For floating-point work, compare precision or algorithm choices; for random work, report seed and number of trials. Preserve enough information for another reader to rerun the experiment. Report negative results and failed approaches when they delimit the search.
+All arithmetic in \texttt{codes/chapter\_03.py} uses Python's arbitrary-precision integers, so there is no rounding error. Primality is decided deterministically by trial division up to $\sqrt{f(n)}$. The only limitation is computational cost for very large \texttt{--limit}. Record the command and \texttt{--limit} value whenever citing a prime density figure.
 
 \section{Exercises and research directions}
 \begin{enumerate}[label=\arabic*.]
-\item Reproduce the companion output and explain what the program computes in mathematical notation.
-\item Change one input parameter. State a prediction before running the modified experiment, then compare prediction and output.
-\item Find a boundary case or counterexample to an overbroad interpretation of the observed pattern. If none is found, explain why that does not establish a universal claim.
-\item Formulate one precise conjecture suggested by the experiment. Give its domain and quantifiers, and identify a plausible proof strategy or obstruction.
-\item Write a short reproducibility record: environment, command, parameters, output summary, and known limitations.
+  \item Run \texttt{codes/chapter\_03.py} with \texttt{--limit 39} and \texttt{--limit 40}. Explain why a stopping bound of 39 would mislead a careless experimenter.
+  \item Prove that for every non-constant polynomial $g(n) \in \mathbb{Z}[n]$, there are infinitely many integers $n \ge 0$ for which $g(n)$ is composite.
+  \item Modify \texttt{euler\_poly} to test $n^2 + n + c$ for $c \in \{2, 3, 5, 11, 17, 41\}$. Verify which of these satisfy ``$f(n)$ is prime for all $0 \le n \le c - 2$.''
+  \item Compare the fraction of primes produced by $n^2 + n + 41$ on $[0, 1000]$ with the fraction of primes produced by $n^2 + n + 1$ on the same range.
+  \item What algebraic property connects the integers $\{2, 3, 5, 11, 17, 41\}$? Investigate Heegner numbers and Rabinowitsch's theorem.
 \end{enumerate}
 
 \section{Further reading}
-Consult the references listed in the project plan for this topic, then locate a primary source for any theorem or algorithm used. Verify bibliographic details and distinguish original results from later exposition.
+George P\'olya, \emph{Mathematics and Plausible Reasoning}, Vol.~1 (Princeton University Press, 1954). Jonathan M. Borwein and David H. Bailey, \emph{Mathematics by Experiment}, 2nd ed. (A K Peters, 2008). Paulo Ribenboim, \emph{The Little Book of Bigger Primes}, 2nd ed. (Springer, 2004), for prime-generating polynomials and Rabinowitsch's theorem.
